@@ -5,10 +5,7 @@ import {
   MdAttachMoney,
   MdAutoGraph,
   MdLightbulb,
-  MdCampaign,
-  MdDescription,
-  MdSettings,
-  MdLogout
+  MdCampaign
 } from 'react-icons/md'
 
 const navItems = [
@@ -30,27 +27,17 @@ const navItems = [
   {
     path: '/predictions',
     icon: <MdAutoGraph size={20} />,
-    label: 'AI Predictions'
+    label: 'Sales Forecast'
   },
   {
     path: '/suggestions',
     icon: <MdLightbulb size={20} />,
-    label: 'AI Suggestions'
+    label: 'Suggestions'
   },
   {
     path: '/campaigns',
     icon: <MdCampaign size={20} />,
     label: 'Campaigns'
-  },
-  {
-    path: '/reports',
-    icon: <MdDescription size={20} />,
-    label: 'Reports'
-  },
-  {
-    path: '/setup',
-    icon: <MdSettings size={20} />,
-    label: 'Plugin Setup'
   },
 ]
 
@@ -58,7 +45,7 @@ const Sidebar = () => {
   return (
     <div className="
       fixed left-0 top-0 h-full w-64
-      bg-navy text-white flex flex-col
+      bg-navy text-white hidden lg:flex flex-col
       z-50 shadow-xl
     ">
       {/* Logo */}
@@ -95,7 +82,7 @@ const Sidebar = () => {
 
       {/* Bottom */}
       <div className="p-4 border-t border-navy-light">
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-3">
           <div className="
             w-9 h-9 rounded-full bg-gold
             flex items-center justify-center
@@ -110,13 +97,6 @@ const Sidebar = () => {
             </p>
           </div>
         </div>
-        <button className="
-          flex items-center gap-2 text-gray-400
-          hover:text-red-400 text-sm transition-colors
-        ">
-          <MdLogout size={18} />
-          Logout
-        </button>
       </div>
     </div>
   )

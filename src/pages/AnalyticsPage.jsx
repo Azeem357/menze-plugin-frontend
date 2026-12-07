@@ -3,7 +3,7 @@ import Loader from '../components/common/Loader'
 import ErrorMessage from '../components/common/ErrorMessage'
 import { useFunnel } from '../hooks/useFunnel'
 import {
-  MdMenu, MdCalendarToday, MdCalendarMonth, MdNotificationsNone, MdDownload,
+  MdCalendarToday, MdCalendarMonth, MdNotificationsNone, MdDownload,
   MdTrendingUp, MdTrendingDown, MdArrowDownward, MdArrowUpward, MdMoreVert,
   MdLaptopMac, MdSmartphone, MdTabletMac, MdDevicesOther, MdPsychology, MdShowChart
 } from 'react-icons/md'
@@ -220,7 +220,6 @@ const AnalyticsPage = ({
       {showTopbar && (
         <header className="an-topbar">
           <div className="an-topbar-left">
-            <button className="an-icon-btn" aria-label="Menu" onClick={onMenuClick}><MdMenu size={24} /></button>
             <h1 className="an-brand">{brand.name}</h1>
           </div>
           <nav className="an-nav">
@@ -231,8 +230,6 @@ const AnalyticsPage = ({
             ))}
           </nav>
           <div className="an-topbar-right">
-            <button className="an-icon-btn" aria-label="Calendar"><MdCalendarToday size={20} /></button>
-            <button className="an-icon-btn" aria-label="Notifications"><MdNotificationsNone size={22} /></button>
             {user.avatar
               ? <img className="an-avatar" src={user.avatar} alt={user.name} />
               : <div className="an-avatar" title={user.name} />}
@@ -249,17 +246,6 @@ const AnalyticsPage = ({
               <span className="cur">Conversion Funnel</span>
             </div>
             <h2 className="an-title">Conversion Analysis</h2>
-          </div>
-          <div className="an-head-actions">
-            <label className="an-range">
-              <MdCalendarMonth size={20} />
-              <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
-                {RANGE_OPTIONS.map((o) => <option key={o.days} value={o.days}>{o.label}</option>)}
-              </select>
-            </label>
-            <button className="an-btn-gold" onClick={() => (onExport ? onExport(data) : window.print())}>
-              <MdDownload size={18} /> Export PDF
-            </button>
           </div>
         </div>
 
@@ -307,64 +293,6 @@ const AnalyticsPage = ({
               )}
             </section>
 
-            {/* Device + traffic */}
-            <div className="an-two">
-              <section className="an-card an-card-pad">
-                <div className="an-card-head">
-                  <div>
-                    <h3 className="an-card-title">Conversion by Device</h3>
-                    <p className="an-card-sub">Performance by platform type</p>
-                  </div>
-                  <MdMoreVert className="an-more" size={22} />
-                </div>
-                {view.devices.length ? (
-                  <div className="an-bars">
-                    {view.devices.map((d, i) => {
-                      const Icon = deviceIcon(d.name)
-                      return (
-                        <div key={d.name + i}>
-                          <div className="an-bar-row-head">
-                            <span><Icon size={20} color="#000d33" /> {d.name}</span>
-                            <span>{fmtNum(d.value)}%</span>
-                          </div>
-                          <div className="an-track">
-                            <div className="an-fill" style={{
-                              width: `${(d.value / devMax) * 100}%`,
-                              background: DEVICE_COLORS[i % DEVICE_COLORS.length],
-                            }} />
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                ) : <Empty icon={MdLaptopMac}>No device breakdown available.</Empty>}
-              </section>
-
-              <section className="an-card an-card-pad">
-                <div className="an-card-head">
-                  <div>
-                    <h3 className="an-card-title">Top Traffic Sources</h3>
-                    <p className="an-card-sub">Attribution by channel origin</p>
-                  </div>
-                  <MdMoreVert className="an-more" size={22} />
-                </div>
-                {view.sources.length ? (
-                  <div className="an-cols">
-                    {view.sources.map((s, i) => (
-                      <div className="an-col" key={s.name + i}>
-                        <div className="an-col-bar-wrap">
-                          <div className="an-col-bar" style={{ height: `${Math.max((s.value / srcMax) * 85, 2)}%` }}>
-                            <span className="an-col-tip">{fmtNum(s.value)}%</span>
-                          </div>
-                        </div>
-                        <span className="an-col-label">{s.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                ) : <Empty icon={MdShowChart}>No traffic source data available.</Empty>}
-              </section>
-            </div>
-
             {/* AI anomaly banner — only when the API reports one */}
             {view.anomaly && (
               <div className="an-ai">
@@ -389,15 +317,6 @@ const AnalyticsPage = ({
           </>
         )}
       </main>
-
-      <footer className="an-footer">
-        <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-        <div className="an-footer-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Documentation</a>
-          <a href="#">Support</a>
-        </div>
-      </footer>
     </div>
   )
 }

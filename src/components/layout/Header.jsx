@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MdNotifications, MdRefresh } from 'react-icons/md'
+import { MdRefresh } from 'react-icons/md'
 import { triggerCalculation } from '../../api/analyticsApi'
 import { toast } from 'react-toastify'
 
@@ -68,21 +68,6 @@ const Header = ({ title, days, setDays }) => {
           {refreshing ? 'Calculating...' : 'Refresh'}
         </button>
 
-        {/* Notification bell */}
-        <button className="relative p-2">
-          <MdNotifications
-            size={24}
-            className="text-gray-500"
-          />
-          <span className="
-            absolute top-1 right-1
-            w-4 h-4 bg-red-500 rounded-full
-            text-white text-xs
-            flex items-center justify-center
-          ">
-            3
-          </span>
-        </button>
       </div>
     </div>
   )

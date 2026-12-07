@@ -7,7 +7,7 @@
    ============================================================ */
 import {
   MdCampaign, MdDashboard, MdAnalytics, MdLightbulb, MdPayments,
-  MdPsychology, MdAssessment, MdSettings
+  MdPsychology
 } from 'react-icons/md'
 
 export const BRAND = { name: 'MENZ Analytics', tagline: 'Executive Insights' }
@@ -20,17 +20,16 @@ export const SIDE_NAV = [
   { key: 'analytics', label: 'Analytics', href: '/analytics', icon: MdAnalytics },
   { key: 'financials', label: 'Financial Metrics', href: '/financials', icon: MdPayments },
   { key: 'ai', label: 'Sales Forecast', href: '/predictions', icon: MdPsychology },
-  { key: 'suggestions', label: 'AI Suggestions', href: '/suggestions', icon: MdLightbulb },
+  { key: 'suggestions', label: 'Suggestions', href: '/suggestions', icon: MdLightbulb },
   { key: 'campaigns', label: 'Campaigns', href: '/campaigns', icon: MdCampaign },
-  { key: 'reports', label: 'Reports', href: '/reports', icon: MdAssessment },
-  { key: 'setup', label: 'Plugin Setup', href: '/setup', icon: MdSettings },
+  
 ]
 
 export const TOP_TABS = [
   { key: 'dashboard', label: 'Dashboard', href: '/' },
   { key: 'analytics', label: 'Analytics', href: '/analytics' },
   { key: 'financials', label: 'Financials', href: '/financials' },
-  { key: 'ai', label: 'AI Insights', href: '/ai-insights' },
+  { key: 'ai', label: 'AI Insights', href: '/predictions' },
 ]
 
 /* Date ranges offered by the pages */

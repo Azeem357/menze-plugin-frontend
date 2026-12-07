@@ -85,21 +85,7 @@ const Sidebar = ({ brand, items, activeKey, onNavigate, onUpgrade, onHelp, onSig
         </nav>
       </div>
 
-      <div className="db-side-bottom">
-        <div className="db-upgrade">
-          <h5>Upgrade Pro</h5>
-          <p>Unlock advanced predictive models.</p>
-          <button onClick={onUpgrade}>Upgrade Now</button>
-        </div>
-        <div>
-          <a href="#" className="db-side-small" onClick={(e) => { e.preventDefault(); onHelp?.() }}>
-            <MdHelpOutline size={20} /> Help Center
-          </a>
-          <a href="#" className="db-side-small danger" onClick={(e) => { e.preventDefault(); onSignOut?.() }}>
-            <MdLogout size={20} /> Sign Out
-          </a>
-        </div>
-      </div>
+      
     </aside>
   )
 }
@@ -124,11 +110,6 @@ const Topbar = ({ title, tabs, activeKey, user, hasAlerts, onNavigate }) => {
         </nav>
       </div>
       <div className="db-topbar-right">
-        <button className="db-round-btn" aria-label="Calendar"><MdCalendarToday size={22} /></button>
-        <button className="db-round-btn" aria-label="Notifications">
-          <MdNotificationsNone size={24} />
-          {hasAlerts && <span className="db-dot" />}
-        </button>
         <div className="db-vline" />
         <button className="db-admin">
           <span>{user.name}</span>
@@ -400,12 +381,7 @@ const DashboardPage = ({
         <div className="db-content">{body}</div>
       </main>
 
-      <div className="db-fab-wrap">
-        <button className="db-fab" aria-label="Ask AI Support" onClick={onSupportClick}>
-          <MdChat size={30} />
-          <span className="db-fab-tip">Ask AI Support</span>
-        </button>
-      </div>
+      
     </div>
   )
 }

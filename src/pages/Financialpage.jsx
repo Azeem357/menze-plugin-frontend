@@ -296,22 +296,6 @@ const FinancialPage = ({
             </button>
           </section>
 
-          <section className="fm-card fm-span-12">
-            <div className="fm-card-head">
-              <div>
-                <h3 className="fm-card-title">LTV Cohort Retention</h3>
-                <p className="fm-card-sub">Revenue per customer over time relative to acquisition month.</p>
-              </div>
-              <div className="fm-toggle">
-                {GRANULARITIES.map((g) => (
-                  <button key={g.key} className={granularity === g.key ? 'active' : ''} onClick={() => setGranularity(g.key)}>
-                    {g.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <CohortTable rows={view.cohorts} periods={view.periods} unit={unit} />
-          </section>
         </div>
       </>
     )
@@ -332,8 +316,6 @@ const FinancialPage = ({
             </nav>
           </div>
           <div className="fm-topbar-right">
-            <button className="fm-icon-btn" aria-label="Calendar"><MdCalendarToday size={22} /></button>
-            <button className="fm-icon-btn" aria-label="Notifications"><MdNotificationsNone size={24} /></button>
             {user.avatar
               ? <img className="fm-avatar" src={user.avatar} alt={user.name} />
               : <div className="fm-avatar" title={user.name} />}
@@ -363,15 +345,6 @@ const FinancialPage = ({
         </div>
         {body}
       </main>
-
-      <footer className="fm-footer">
-        <div className="fm-footer-in">
-          <p>© {new Date().getFullYear()} {brand.name}. {brand.tagline} Engine.</p>
-          <div className="fm-footer-links">
-            {footerLinks.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

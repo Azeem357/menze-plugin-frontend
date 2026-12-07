@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Menze Analytics",
+  "version": "1.0.0",
+  "description": "Smart Commerce Analyzer: store KPIs, funnel, financials and sales forecasts for the store admin.",
+  "action": { "default_title": "Open Menze Analytics" },
+  "side_panel": { "default_path": "index.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["sidePanel", "storage"],
+  "host_permissions": [
+    "https://menze-plugin.onrender.com/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
