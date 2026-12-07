@@ -3,7 +3,7 @@ import Loader from '../components/common/Loader'
 import ErrorMessage from '../components/common/ErrorMessage'
 import { usePredictions } from '../hooks/Usepredictions'
 import {
-  MdCalendarToday, MdNotificationsNone, MdAccountCircle, MdPsychology, MdTrendingUp,
+  MdCalendarToday, MdNotificationsNone, MdAccountCircle, MdTrendingUp,
   MdWarningAmber, MdCheckCircleOutline, MdOpenInNew, MdLightbulbOutline, MdAnalytics,
   MdShowChart
 } from 'react-icons/md'
@@ -106,8 +106,6 @@ const Topbar = ({ brand, tabs, user, onNavigate }) => (
       </div>
     </div>
     <div className="pr-topbar-right">
-      <button className="pr-icon-btn" aria-label="Calendar"><MdCalendarToday size={22} /></button>
-      <button className="pr-icon-btn" aria-label="Notifications"><MdNotificationsNone size={24} /></button>
       {user.avatar
         ? <img className="pr-avatar" src={user.avatar} alt={user.name} />
         : <button className="pr-icon-btn primary" aria-label={user.name}><MdAccountCircle size={28} /></button>}
@@ -276,15 +274,6 @@ const PredictionsPage = ({
     }
   }, [data])
 
-  const exportModel = () => {
-    if (onExport) return onExport(data)
-    const blob = new Blob([JSON.stringify(data ?? {}, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'ai-predictions.json' })
-    a.click()
-    URL.revokeObjectURL(url)
-  }
-
   const sub = subtitle ?? (
     view.model.status === 'baseline'
       ? 'A transparent revenue estimate based on actual orders from the last 7 completed days.'
@@ -303,23 +292,6 @@ const PredictionsPage = ({
   } else {
     body = (
       <>
-        {/* Model status banner */}
-        <section className="pr-banner">
-          <div className="pr-banner-left">
-            <div className="pr-banner-icon"><MdPsychology size={26} /></div>
-            <div>
-              <h2>{view.model.title ?? view.state.title}</h2>
-              {view.model.message && <p>{view.model.message}</p>}
-            </div>
-          </div>
-          {view.confidence != null && (
-            <div className="pr-banner-pill">
-              <span className={`pr-pulse ${view.state.dot}`} />
-              {fmtNum(view.confidence, 1)}% Confidence Score
-            </div>
-          )}
-        </section>
-
         {/* Forecast cards */}
         {(view.weekly || view.monthly) ? (
           <section className="pr-grid">
@@ -362,7 +334,6 @@ const PredictionsPage = ({
             <p className="pr-subtitle">{sub}</p>
           </div>
           <div className="pr-head-actions">
-            <button className="pr-btn-outline" onClick={exportModel} disabled={!data}>Export Model</button>
             <button className="pr-btn-gold" onClick={refresh} disabled={loading || refreshing}>
               {refreshing ? 'Refreshing…' : 'Refresh Forecast'}
             </button>

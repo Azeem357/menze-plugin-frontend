@@ -306,3 +306,8 @@
   .an-topbar, .an-head-actions, .an-footer { display: none !important; }
   .an-card { box-shadow: none; break-inside: avoid; }
 }
+
+/* Narrow panel: the app-wide top bar (MobileNav) replaces this one */
+@media (max-width: 1023px) {
+  .an-topbar { display: none; }
+}

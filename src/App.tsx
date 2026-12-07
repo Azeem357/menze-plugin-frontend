@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 // @ts-expect-error -- Layout is a JavaScript component without a TypeScript declaration.
@@ -15,44 +15,40 @@ import FinancialMetricsPage from './pages/Financialpage'
 import PredictionsPage from './pages/PredictionsPage'
 // @ts-expect-error -- this page is JavaScript and does not provide a TypeScript declaration.
 import CampaignsPage from './pages/CampaignsPage'
+// @ts-expect-error -- MobileNav is a JavaScript component without a TypeScript declaration.
+import MobileNav from './components/layout/MobileNav'
 
-// Placeholder pages (build these next)
-const ReportsPage = () => (
-  <div className="p-6">
-    <h2 className="text-xl font-bold text-navy">
-      Reports — Coming Soon
-    </h2>
-  </div>
-)
-const SetupPage = () => (
-  <div className="p-6">
-    <h2 className="text-xl font-bold text-navy">
-      Plugin Setup — Coming Soon
-    </h2>
-  </div>
-)
 
-const App = () => {
+type NavItem = { href?: string; path?: string }
+
+const AppRoutes = () => {
+  const navigate = useNavigate()
+  // Page menus and tabs call this instead of loading a new file,
+  // so links also work inside the Edge extension.
+  const goTo = (item: NavItem) => navigate(item.href || item.path || '/')
+
   return (
-    <BrowserRouter>
+    <>
+      <MobileNav />
+
       <Layout>
         <Routes>
-          <Route path="/" element={<DashboardPage />} />
+          <Route path="/" element={<DashboardPage onNavigate={goTo} />} />
           <Route
             path="/analytics"
-            element={<AnalyticsPage />}
+            element={<AnalyticsPage onNavigate={goTo} />}
           />
           <Route
             path="/financial"
-            element={<FinancialMetricsPage showTopbar={false} />}
+            element={<FinancialMetricsPage showTopbar={false} onNavigate={goTo} />}
           />
           <Route
             path="/financials"
-            element={<FinancialMetricsPage showTopbar={false} />}
+            element={<FinancialMetricsPage showTopbar={false} onNavigate={goTo} />}
           />
           <Route
             path="/predictions"
-            element={<PredictionsPage showTopbar={false} />}
+            element={<PredictionsPage showTopbar={false} onNavigate={goTo} />}
           />
           <Route
             path="/suggestions"
@@ -62,11 +58,8 @@ const App = () => {
             path="/campaigns"
             element={<CampaignsPage />}
           />
-          <Route
-            path="/reports"
-            element={<ReportsPage />}
-          />
-          <Route path="/setup" element={<SetupPage />} />
+          
+         
         </Routes>
       </Layout>
 
@@ -76,7 +69,15 @@ const App = () => {
         hideProgressBar={false}
         theme="light"
       />
-    </BrowserRouter>
+    </>
+  )
+}
+
+const App = () => {
+  return (
+    <HashRouter>
+      <AppRoutes />
+    </HashRouter>
   )
 }
 
